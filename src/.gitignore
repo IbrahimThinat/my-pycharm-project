@@ -1,0 +1,17 @@
+# Environment & Sensitive Credentials
+**/.env
+.env.*
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# PyCharm Configuration
+.idea/
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
