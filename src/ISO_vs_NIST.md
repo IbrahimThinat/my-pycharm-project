@@ -1,0 +1,6 @@
+Dimension / Feature,ISO 27001 (2022 Revision),NIST CSF (Cybersecurity Framework 2.0)
+Primary Focus,Managing an enterprise-wide Information Security Management System (ISMS).,Managing and reducing cybersecurity risks across critical infrastructure and applications.
+Core Structure,"10 Clauses (management rules) + Annex A with 93 controls across 4 themes (Organizational, People, Physical, Technological).","6 Core Functions: Govern, Identify, Protect, Detect, Respond, Recover."
+Certification,Certifiable: Organizations can be audited and formally certified by accredited third parties.,"Non-Certifiable: A voluntary risk management framework used for alignment, self-assessment, and scoring."
+Flexibility & Scope,Prescriptive requirements; dictates what controls must exist based on a Statement of Applicability (SoA).,Flexible and outcome-driven; describes desired security outcomes without mandating exact implementations.
+Ideal Use Case,"Establishing enterprise credibility, proving security posture to international clients, and passing vendor audits.","Structuring internal application security, AI safety practices, and operational resilience."

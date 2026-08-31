@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Optional: Ensure the API key is present before proceeding
 if not os.getenv("ANTHROPIC_API_KEY"):
-    raise ValueError("Missing ANTHROPIC_API_KEY in environment variables.")
+    raise ValueError("Missing ANTHROPIC_APIlt_KEY in environment variables.")
 def find_dataset():
     possible_files = [
         PROJECT_ROOT / "retail_store_sales.csv",
