@@ -1,0 +1,13 @@
+  version: '3.8'
+
+  services:
+    insight-bot:
+      build: .
+      container_name: insight_bot_app
+      ports:
+        - "8501:8501"
+      env_file:
+        - .env
+      volumes:
+        - .:/app
+      restart: unless-stopped
