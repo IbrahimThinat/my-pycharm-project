@@ -3,6 +3,7 @@ import hashlib
 from pathlib import Path
 from dotenv import load_dotenv
 import pandas as pd
+from guardrails import validate_query_safety, sanitize_user_input
 
 # Load environment variables securely from .env
 load_dotenv()
@@ -38,16 +39,29 @@ def find_dataset():
             return file_path
     return None
 
+
 def ask_insight_bot(user_query: str) -> dict:
+    # 1. Check security guardrails before processing
+    is_safe, error_msg = validate_query_safety(user_query)
+    if not is_safe:
+        return {
+            "answer": f"⚠️ **Security Guardrail Triggered:** {error_msg}",
+            "image_artifact": None
+        }
+
+    cleaned_query = sanitize_user_input(user_query)
+
+    # 2. Dataset loading and anonymization continues below...
     csv_file = find_dataset()
     if not csv_file:
         return {
-            "answer": f"⚠️ **File Error**: Could not find your dataset in `{PROJECT_ROOT}`.",
+            "answer": f"**File Error**: Could not find your dataset in `{PROJECT_ROOT}`.",
             "image_artifact": None
         }
 
     df = pd.read_csv(csv_file)
     df = anonymize_dataset(df)
+    ...
     sales_col = next(
         (c for c in df.columns if any(k in c.lower() for k in ["sales", "revenue", "amount", "price", "total"])), None)
     cat_col = next((c for c in df.columns if any(k in c.lower() for k in ["category", "type", "item"])), None)
