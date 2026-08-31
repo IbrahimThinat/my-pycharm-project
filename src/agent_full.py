@@ -1,4 +1,5 @@
 import os
+import hashlib
 from pathlib import Path
 from dotenv import load_dotenv
 import pandas as pd
@@ -11,6 +12,21 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # Optional: Ensure the API key is present before proceeding
 if not os.getenv("ANTHROPIC_API_KEY"):
     raise ValueError("Missing ANTHROPIC_APIlt_KEY in environment variables.")
+def anonymize_dataset(df: pd.DataFrame) -> pd.DataFrame:
+    """Anonymizes PII columns before passing data to the LLM context."""
+    df_clean = df.copy()
+
+    # Drop unnecessary PII entirely (Data Minimization)
+    if 'Customer_Email' in df_clean.columns:
+        df_clean = df_clean.drop(columns=['Customer_Email'])
+
+    # Pseudonymize customer names using consistent SHA-256 hashing
+    if 'Reviewer_Name' in df_clean.columns:
+        df_clean['Reviewer_Name'] = df_clean['Reviewer_Name'].apply(
+            lambda x: f"USER_{hashlib.sha256(str(x).encode()).hexdigest()[:8]}" if pd.notnull(x) else x
+        )
+
+    return df_clean
 def find_dataset():
     possible_files = [
         PROJECT_ROOT / "retail_store_sales.csv",
@@ -31,7 +47,9 @@ def ask_insight_bot(user_query: str) -> dict:
         }
 
     df = pd.read_csv(csv_file)
-    sales_col = next((c for c in df.columns if any(k in c.lower() for k in ["sales", "revenue", "amount", "price", "total"])), None)
+    df = anonymize_dataset(df)
+    sales_col = next(
+        (c for c in df.columns if any(k in c.lower() for k in ["sales", "revenue", "amount", "price", "total"])), None)
     cat_col = next((c for c in df.columns if any(k in c.lower() for k in ["category", "type", "item"])), None)
 
     # Clean query text
