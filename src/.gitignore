@@ -1,17 +1,20 @@
-# Environment & Sensitive Credentials
-**/.env
-.env.*
+# Secrets
+.env
+*.env
 
-# Python Cache & Virtual Environments
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-venv/
 .venv/
+venv/
 
-# PyCharm Configuration
+# PyCharm
 .idea/
 
-# OS Generated Files
-.DS_Store
-Thumbs.db
+# Generated databases and caches
+chroma_db/
+*.sqlite3
+
+# Generated output
+outputs/
+*.png
