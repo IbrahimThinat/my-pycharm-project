@@ -9,7 +9,7 @@ from pathlib import Path
 import streamlit as st
 
 # Ensure src/ directory is in Python path for imports
-SRC_DIR = Path(__file__).resolve().parent / "src"
+SRC_DIR = Path(__file__).resolve().parent
 if str(SRC_DIR) not in sys.path:
     sys.path.append(str(SRC_DIR))
 

@@ -10,7 +10,7 @@ import pandas as pd
 client = anthropic.Anthropic()  # auto-detects ANTHROPIC_API_KEY from the environment
 
 # Load your cleaned dataset from Step 2
-df = pd.read_csv("../retail_store_sales_cleaned.csv")
+df = pd.read_csv("../data/retail_store_sales_cleaned.csv")
 # Take a representative sample
 sample = df.sample(min(50, len(df)), random_state=42)
 sample_csv = sample.to_csv(index=False)

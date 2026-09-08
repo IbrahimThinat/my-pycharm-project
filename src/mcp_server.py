@@ -3,7 +3,7 @@ from fastmcp import FastMCP
 
 mcp = FastMCP("InsightBot Analytics Server")
 
-df = pd.read_csv(r"C:\Users\IbrahimAlthinat\PycharmProjects\PythonProject\retail_store_sales_cleaned.csv")
+df = pd.read_csv(r"/data/retail_store_sales_cleaned.csv")
 
 @mcp.tool()
 def run_query(query_code: str) -> str:

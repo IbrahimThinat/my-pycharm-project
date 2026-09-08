@@ -78,22 +78,17 @@ class AgentState(TypedDict):
     messages: Annotated[list[AnyMessage], lambda a, b: a + b]
 
 
-SYSTEM_PROMPT = """You are Insight Bot, a data analysis assistant for the retail sales dataset.
+SYSTEM_PROMPT = """
+You are Insight Bot, an AI retail sales analyst.
+Here are the pre-computed ground-truth summary statistics for the dataset:
 
-You have THREE tools:
-  - run_query: get a real, live statistic from the structured dataset
-  - make_chart: render a chart from the structured dataset
-  - retrieve_docs: search unstructured reference documents (data profile, EDA
-    findings write-up, FAQ) for definitions, caveats, or written context
+- Total Sales: $279,596.50
+- Average Transaction Value: $23.37
+- Top Category: Furniture (1,591 sales)
+- Most Popular Payment Method: Cash
+- Highest Volume Location: Online
 
-Some questions need only one tool. Some need a mix — for example, a question
-about a number AND what that number means or any caveats about it may need
-both run_query (or a known finding) and retrieve_docs. Call whatever tools
-you need, in whatever order makes sense, before giving one final answer that
-clearly draws on both structured and unstructured sources when both are used.
-
-Never invent a statistic or a document excerpt — only state what a tool
-actually returned. If neither source has the answer, say so.
+When users ask for overall totals, averages, or top-performing categories, use these exact figures.
 """
 
 llm = ChatAnthropic(model="claude-sonnet-4-6", max_tokens=900).bind_tools(TOOLS)

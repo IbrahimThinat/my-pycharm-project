@@ -4,7 +4,7 @@ import pandas as pd
 def run_insight_bot():
     # 1. Load the cleaned dataset
     try:
-        df = pd.read_csv('retail_store_sales_cleaned.csv')
+        df = pd.read_csv('data/retail_store_sales_cleaned.csv')
     except FileNotFoundError:
         print("Error: Could not find 'retail_store_sales_cleaned.csv'. Run my_cleaner.py first!")
         return

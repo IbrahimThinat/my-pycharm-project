@@ -1,0 +1,6 @@
+## Payment Method and Category
+We tested whether customers pay differently depending on what they buy â€”
+for example, whether people paying cash tend to buy cheaper categories. A
+chi-square test between Category and Payment Method came back with no
+significant relationship (p = 0.773). In plain terms: payment method choice
+looks essentially independent of what's being purchased in this dataset.ÿÿ
